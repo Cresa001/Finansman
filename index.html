@@ -1,948 +1,467 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
-<title>NARKO AKAR NOT DEFTERİ</title>
-
+<title>Gelir Gider Takip</title>
 <style>
-:root{
---bg:#0b1220;
---panel:#121d2e;
---line:#26364d;
---text:#edf3fb;
---muted:#91a2b9;
---green:#24c78a;
---red:#ff6474;
---gold:#d9b64e;
-}
 *{box-sizing:border-box}
-body{
-margin:0;
-background:radial-gradient(circle at 10% 0%,#172b42,transparent 40%),var(--bg);
-color:var(--text);
-font-family:system-ui,sans-serif;
-min-height:100vh;
-overflow-x:hidden;
-position:relative;
-isolation:isolate;
-}
-body:before{
-content:"JANDARMA\A NARKOTİK SUÇLARLA MÜCADELE";
-white-space:pre;
-position:fixed;
-z-index:-1;
-top:50%;
-left:50%;
-width:min(85vw,850px);
-height:min(85vw,850px);
-border:5px double rgba(217,182,78,.28);
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-font-size:clamp(25px,5vw,65px);
-font-weight:900;
-letter-spacing:5px;
-line-height:2;
-color:rgba(217,182,78,.13);
-text-shadow:0 0 25px rgba(217,182,78,.15);
-box-shadow:inset 0 0 0 25px rgba(217,182,78,.025),inset 0 0 0 28px rgba(217,182,78,.12),0 0 50px rgba(217,182,78,.06);
-pointer-events:none;
-animation:watermark 30s ease-in-out infinite alternate;
-}
-@keyframes watermark{
-0%{transform:translate(-52%,-50%) rotate(-4deg) scale(.96)}
-50%{transform:translate(-48%,-50%) rotate(2deg) scale(1.04)}
-100%{transform:translate(-50%,-50%) rotate(-2deg) scale(.98)}
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-
-.login-wrap{
-min-height:100vh;
-display:grid;
-place-items:center;
-padding:22px;
-}
-.login{
-width:min(420px,100%);
-background:#121d2eef;
-border:1px solid var(--line);
-border-radius:24px;
-padding:30px;
-box-shadow:0 25px 80px #0008;
-}
-.logo{
-width:58px;height:58px;
-border-radius:18px;
-background:linear-gradient(135deg,#21c88b,#167d9e);
-display:grid;place-items:center;
-font-size:27px;margin-bottom:18px;
-}
-h1{font-size:22px;margin:0 0 7px}
-.sub{color:var(--muted);font-size:13px}
-.field{display:flex;flex-direction:column;gap:7px;margin:16px 0}
-.field label{font-size:12px;color:#b9c8da;font-weight:700}
-.field input,.field textarea{
-width:100%;background:#0b1524;
-border:1px solid var(--line);
-color:var(--text);
-border-radius:11px;padding:12px;
-outline:none;
-}
-.field textarea{min-height:100px;resize:vertical}
-.field input:focus,.field textarea:focus{border-color:var(--green)}
-
-.btn{
-border:0;border-radius:11px;
-padding:11px 16px;
-font-weight:800;
-color:#07151a;background:var(--green);
-transition:.2s;
-}
-.btn:hover{filter:brightness(1.08)}
-.btn.block{width:100%;margin-top:8px}
-.btn.secondary{background:#263950;color:#dce8f5}
-.btn.danger{background:#512936;color:#ffdce1}
-.btn.gold{background:var(--gold);color:#211805}
-.error{color:#ff8490;font-size:12px;margin-top:8px}
-
-header{
-position:sticky;top:0;z-index:5;
-background:#0b1220ed;
-backdrop-filter:blur(16px);
-border-bottom:1px solid var(--line);
-padding:14px clamp(12px,4vw,42px);
-display:flex;align-items:center;
-justify-content:space-between;gap:10px;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand .logo{width:42px;height:42px;border-radius:13px;margin:0;font-size:20px}
-.brand h1{font-size:15px;margin:0}
-.brand small{color:var(--muted);font-size:10px}
-
-main{width:min(1180px,100%);margin:26px auto;padding:0 16px 50px}
-.topline{
-display:flex;justify-content:space-between;
-align-items:end;gap:15px;margin-bottom:20px;flex-wrap:wrap;
-}
-.eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:2px}
-.heading{font-size:26px;margin:5px 0}
-.stats{display:flex;gap:9px;flex-wrap:wrap}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-width:95px}
-.stat b{font-size:20px;display:block}
-.stat span{font-size:10px;color:var(--muted)}
-
-.layout{
-display:grid;
-grid-template-columns:minmax(290px,390px) 1fr;
-gap:18px;align-items:start;
-}
-.panel{
-background:linear-gradient(180deg,#142136f5,#101a2af5);
-border:1px solid var(--line);
-border-radius:18px;padding:19px;
-box-shadow:0 14px 40px #0002;
-}
-.panel h2{font-size:16px;margin:0 0 5px}
-.hint{font-size:11px;color:var(--muted);margin-bottom:15px}
-
-.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.social{
-background:#0b1524;border:1px solid var(--line);
-border-radius:10px;padding:9px 3px;
-color:#aebed1;font-size:11px;font-weight:800;
-}
-.social.active{border-color:var(--green);background:#12352f;color:#72edbd}
-
-.choice{display:flex;gap:9px}
-.choice label{
-flex:1;border:1px solid var(--line);
-background:#0b1524;border-radius:10px;
-padding:11px;text-align:center;
-font-size:12px;font-weight:800;
-cursor:pointer;color:var(--muted);
-}
-.choice input{display:none}
-.choice label:has(input:checked){
-border-color:var(--green);
-background:#12352f;color:#6de7b4;
-}
-.choice label:has(input[value="Hayır"]:checked){
-border-color:var(--red);
-background:#3b202b;color:#ff9aa5;
-}
-
-.upload{
-border:1px dashed #48617e;
-border-radius:12px;padding:15px;
-text-align:center;background:#0b1524;
-color:var(--muted);font-size:12px;
-}
-.upload input{display:none}
-.preview{
-width:100%;max-height:180px;
-object-fit:contain;border-radius:10px;margin-top:10px;
-}
-.form-actions{display:flex;gap:8px}
-.form-actions button{flex:1}
-
-.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:13px;flex-wrap:wrap}
-.toolbar input{
-flex:1;min-width:150px;background:#0b1524;
-border:1px solid var(--line);color:var(--text);
-padding:11px 12px;border-radius:10px;
-}
-.tabs{display:flex;gap:7px;margin-bottom:14px}
-.tab{
-background:#0b1524;color:var(--muted);
-border:1px solid var(--line);
-padding:9px 13px;border-radius:10px;
-font-size:12px;font-weight:800;
-}
-.tab.active{background:#15382f;color:#72edbd;border-color:#247c60}
-
-.cards{display:grid;gap:11px}
-.entry{
-background:#0c1727f5;border:1px solid var(--line);
-border-radius:14px;padding:14px;
-}
-.entry.done{border-color:#286b57;background:#10251ff5}
-.entry-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.entry-name{font-weight:900;font-size:15px;overflow-wrap:anywhere}
-.meta{font-size:11px;color:var(--muted);margin-top:4px}
-.pill{font-size:10px;font-weight:900;padding:5px 8px;border-radius:20px;white-space:nowrap}
-.pill.pending{background:#3c2e17;color:#ffd27a}
-.pill.done,.pill.yes{background:#123c30;color:#71e8b7}
-.pill.no{background:#43212b;color:#ff9ba6}
-.entry-body{font-size:12px;color:#c5d2e1;line-height:1.55;margin-top:12px;overflow-wrap:anywhere}
-.entry-body a{color:#78b7ff;word-break:break-all}
-.entry-img{max-width:100%;max-height:210px;object-fit:contain;border-radius:10px;margin-top:10px}
-.entry-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.entry-actions button{font-size:11px;padding:8px 10px;border-radius:9px}
-.empty{border:1px dashed var(--line);border-radius:14px;padding:35px 15px;text-align:center;color:var(--muted);font-size:13px}
-
-/* ÇALIŞMA TAKVİMİ */
-.calendar-overlay{
-position:fixed;inset:0;
-background:#000b;z-index:999;
-display:none;
-}
-.calendar-overlay.open{display:block}
-.calendar-drawer{
-position:fixed;top:0;left:0;
-width:min(420px,92vw);
-height:100dvh;
-background:#101c2d;
-border-right:1px solid #d9b64e66;
-z-index:1000;
-padding:20px;
-overflow-y:auto;
-transform:translateX(-105%);
-transition:transform .35s ease;
-box-shadow:15px 0 50px #0009;
-}
-.calendar-drawer.open{transform:translateX(0)}
-.cal-header{
-display:flex;justify-content:space-between;
-align-items:center;margin:22px 0;
-}
-.cal-header h3{
-font-size:17px;color:#f0d37d;
-text-transform:uppercase;
-}
-.cal-grid{
-display:grid;
-grid-template-columns:repeat(7,minmax(0,1fr));
-gap:5px;
-}
-.cal-week{
-text-align:center;color:#aabbd0;
-font-size:10px;padding:8px 0;
-}
-.cal-day{
-min-width:0;min-height:45px;
-border:1px solid #293b51;
-border-radius:9px;
-background:#18273a;color:white;
-font-size:13px;font-weight:bold;
-}
-.cal-day.sabah{background:#14543f;color:#8affc5;border-color:#247c60}
-.cal-day.aksam{background:#66501b;color:#ffe49a;border-color:#a48636}
-.cal-day.istirahat{background:#642d3b;color:#ffb1bb;border-color:#9d4b60}
-.cal-day.selected{outline:2px solid white;outline-offset:1px}
-.cal-day.today{border:2px solid var(--gold)}
-.cal-day.empty{visibility:hidden}
-.cal-actions{display:grid;gap:9px;margin-top:18px}
-.cal-actions button{
-padding:13px;border:0;border-radius:10px;font-weight:bold;
-}
-.cal-actions .sabah{background:#14543f;color:#8affc5}
-.cal-actions .aksam{background:#66501b;color:#ffe49a}
-.cal-actions .istirahat{background:#642d3b;color:#ffb1bb}
-.cal-actions .clear{background:#293b51;color:white}
-.cal-label{font-size:12px;color:#aabbd0;margin-top:20px}
-.cal-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.cal-legend span{font-size:10px;color:#cbd7e5}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
-.dot.s{background:#24c78a}.dot.a{background:#d9b64e}.dot.i{background:#ff6474}
-.shift-summary{
-background:#17263a;border:1px solid #34465d;
-border-radius:12px;padding:12px;margin-top:18px;
-font-size:12px;color:#cbd7e5;
-}
-footer{text-align:center;color:#657891;font-size:10px;padding:25px 10px}
-
-@media(max-width:850px){
+body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
+.container{max-width:1100px;margin:auto;padding:16px}
+header{padding:18px 0}
+header h1{margin:0;font-size:25px}
+header p{color:#9caec4;font-size:13px}
+.panel{background:#19263a;border:1px solid #2a3a52;border-radius:14px;padding:15px;margin-bottom:15px}
+h2{font-size:17px;margin:0 0 15px}
+label{display:block;font-size:12px;color:#aabbd0;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:12px;background:#101b2c;color:white;border:1px solid #34445c;border-radius:9px;font-size:14px}
+button{border:0;border-radius:9px;padding:11px 13px;font-weight:bold;cursor:pointer;background:#29c58b;color:#071b16}
+button:active{opacity:.7}
+.secondary{background:#30415b;color:white}
+.danger{background:#572b37;color:#ffb6c0}
+.blue{background:#2862a1;color:white}
+.green{color:#42df9e}
+.red{color:#ff7888}
+.gold{color:#ffca67}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:15px}
+.card{background:#19263a;border:1px solid #2a3a52;border-radius:12px;padding:13px;min-width:0}
+.card small{display:block;color:#aabbd0;font-size:11px;margin-bottom:9px}
+.card strong{font-size:18px;overflow-wrap:anywhere}
+.month{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.month select{flex:1;min-width:140px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
+.full{grid-column:1/-1}
+.tabs{display:flex;gap:8px;margin-bottom:15px}
+.tabs button{flex:1;background:#30415b;color:white}
+.tabs button.active{background:#29c58b;color:#071b16}
+.submit{width:100%;margin-top:15px}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:15px;align-items:start}
+.entry{border-top:1px solid #30415b;padding:14px 0;display:flex;justify-content:space-between;gap:10px}
+.entry:first-child{border-top:0}
+.entry h3{font-size:14px;margin:0 0 7px}
+.entry small{color:#aabbd0;line-height:1.8}
+.entry-right{text-align:right;min-width:125px}
+.entry-right strong{font-size:14px}
+.actions{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin-top:8px}
+.actions button{padding:7px 9px;font-size:11px}
+.status{font-size:10px;font-weight:bold;padding:5px 7px;border-radius:5px;display:inline-block;margin-top:5px}
+.paid{background:#124735;color:#65e5ac}
+.unpaid{background:#533622;color:#ffd18c}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input{flex:1;min-width:130px}
+.filters select{width:auto;flex:1;min-width:110px}
+.progress{height:9px;background:#0c1420;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;background:#29c58b;width:0}
+.empty{text-align:center;color:#9caec4;padding:30px 5px;font-size:13px}
+.footer{text-align:center;color:#8293a9;font-size:11px;padding:15px}
+@media(max-width:800px){
+.cards{grid-template-columns:repeat(2,1fr)}
 .layout{grid-template-columns:1fr}
-.topline{align-items:start}
-.stats{width:100%}
-.stat{flex:1}
+.card:last-child{grid-column:1/-1}
 }
-@media(max-width:480px){
-header{flex-wrap:wrap}
-.brand h1{font-size:12px}
-header .btn{padding:9px;font-size:11px}
-.heading{font-size:22px}
-.panel{padding:15px}
-.stat{min-width:0;padding:9px}
-}
-@media(prefers-reduced-motion:reduce){
-body:before,.calendar-drawer{animation:none;transition:none}
+@media(max-width:420px){
+.container{padding:11px}
+.formgrid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.entry{flex-wrap:wrap}
+.entry-right{width:100%;text-align:left}
+.actions{justify-content:flex-start}
 }
 </style>
 </head>
-
 <body>
-
-<!-- GİRİŞ -->
-<section id="loginScreen" class="login-wrap">
-<div class="login">
-<div class="logo">✦</div>
-<h1>NARKO AKAR NOT DEFTERİ</h1>
-<p class="sub">Devam etmek için giriş bilgilerinizi girin.</p>
-
-<form id="loginForm">
-<div class="field">
-<label>KULLANICI ADI</label>
-<input id="loginUser" autocomplete="username" required placeholder="Kullanıcı adı">
-</div>
-<div class="field">
-<label>ŞİFRE</label>
-<input id="loginPass" type="password" autocomplete="current-password" required placeholder="Şifre">
-</div>
-<button class="btn block" type="submit">GİRİŞ YAP →</button>
-<div id="loginError" class="error"></div>
-</form>
-</div>
-</section>
-
-<!-- UYGULAMA -->
-<div id="app" class="hidden">
+<div class="container">
 
 <header>
-<div class="brand">
-<div class="logo">✦</div>
-<div>
-<h1>NARKO AKAR NOT DEFTERİ</h1>
-<small>KAYIT & TAKİP PANELİ</small>
-</div>
-</div>
-
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="btn gold" onclick="toggleCalendar()">☷ Çalışma Takvimi</button>
-<button class="btn secondary" id="logoutBtn">Çıkış</button>
-</div>
+<h1>₺ GELİR GİDER TAKİP</h1>
+<p>Aylık bütçe, ödeme ve birikim yönetimi</p>
 </header>
 
-<main>
-
-<div class="topline">
-<div>
-<div class="eyebrow">KAYIT YÖNETİMİ</div>
-<div class="heading">Akar Takip Paneli</div>
-<div class="sub">Yeni kayıt oluşturun, listeleyin ve tamamlananları arşivleyin.</div>
+<div class="panel">
+<h2>📁 Aylık Klasörler</h2>
+<div class="month">
+<select id="ay"></select>
+<button onclick="ayEkle()">+ Ay Oluştur</button>
+</div>
 </div>
 
-<div class="stats">
-<div class="stat"><b id="totalCount">0</b><span>Toplam</span></div>
-<div class="stat"><b id="pendingCount">0</b><span>Bekleyen</span></div>
-<div class="stat"><b id="doneCount">0</b><span>Yapılan</span></div>
+<div class="cards">
+<div class="card">
+<small>TOPLAM GELİR</small>
+<strong class="green" id="gelir">₺0</strong>
 </div>
+<div class="card">
+<small>TOPLAM ÖDENEN</small>
+<strong class="red" id="odenen">₺0</strong>
+</div>
+<div class="card">
+<small>ÖDENECEK KALAN</small>
+<strong class="gold" id="kalan">₺0</strong>
+</div>
+<div class="card">
+<small>KULLANILABİLİR BAKİYE</small>
+<strong id="bakiye">₺0</strong>
+</div>
+<div class="card">
+<small>TOPLAM BİRİKİM</small>
+<strong class="green" id="birikim">₺0</strong>
+</div>
+</div>
+
+<div class="panel">
+<h2>📊 Aylık Ödeme Durumu</h2>
+<div id="ilerleme">%0</div>
+<div class="progress"><div id="bar"></div></div>
 </div>
 
 <div class="layout">
 
-<!-- YENİ KAYIT -->
-<section class="panel">
-<h2 id="formTitle">＋ Yeni Akar Kaydı</h2>
-<div class="hint">Kayıt bilgilerini girin.</div>
-
-<form id="entryForm">
-<input type="hidden" id="editId">
-
-<div class="field">
-<label>KULLANICI ADI</label>
-<input id="subject" required maxlength="120" placeholder="Kullanıcı adı">
-</div>
-
-<div class="field">
-<label>SOSYAL MEDYA HESABI</label>
-<div class="socials" id="socialChoices">
-<button type="button" class="social active" data-value="X">X</button>
-<button type="button" class="social" data-value="TikTok">TikTok</button>
-<button type="button" class="social" data-value="Instagram">Instagram</button>
-<button type="button" class="social" data-value="Threads">Threads</button>
-</div>
-<input type="hidden" id="platform" value="X">
-</div>
-
-<div class="field">
-<label>SUÇ LİNKİ</label>
-<input id="crimeLink" type="url" placeholder="https://...">
-</div>
-
-<div class="field">
-<label>SUÇ / AÇIKLAMA</label>
-<textarea id="crime" required placeholder="Suç veya olay açıklaması..."></textarea>
-</div>
-
-<div class="field">
-<label>KİMLİK TESPİTİ YAPILMAYA ELVERİŞLİ Mİ?</label>
-<div class="choice">
-<label><input type="radio" name="identity" value="Evet" checked>✓ EVET</label>
-<label><input type="radio" name="identity" value="Hayır">✕ HAYIR</label>
-</div>
-</div>
-
-<div class="field">
-<label>SUÇ FOTOĞRAFI</label>
-<label class="upload" for="photo">
-＋ Fotoğraf seçmek için dokunun
-<input id="photo" type="file" accept="image/*">
-<div id="photoLabel">JPG, PNG veya WEBP</div>
-<img id="photoPreview" class="preview hidden" alt="Fotoğraf önizlemesi">
-</label>
-</div>
-
-<div class="form-actions">
-<button class="btn" type="submit" id="saveBtn">KAYDI EKLE</button>
-<button class="btn secondary hidden" type="button" id="cancelEdit">İPTAL</button>
-</div>
-</form>
-</section>
-
-<!-- AKAR LİSTESİ -->
-<section class="panel">
-<h2>☷ Akar Listesi</h2>
-<div class="hint">Bekleyen kayıtlar ve tamamlanan akarlar.</div>
+<div class="panel">
+<h2 id="formBaslik">Yeni Kayıt Ekle</h2>
 
 <div class="tabs">
-<button class="tab active" data-tab="pending">Akar Listesi</button>
-<button class="tab" data-tab="done">Yapılan Akarlar</button>
+<button id="gelirTab" class="active" onclick="turSec('gelir')">+ Gelir</button>
+<button id="giderTab" onclick="turSec('gider')">- Gider</button>
 </div>
 
-<div class="toolbar">
-<input id="search" placeholder="Kullanıcı adı veya suçta ara...">
-<button class="btn secondary" id="exportBtn">Dışa aktar</button>
+<form id="kayitForm">
+<label>Açıklama</label>
+<input id="aciklama" required placeholder="Örn. Maaş, kira, market">
+
+<div class="formgrid">
+<div>
+<label>Tutar (TL)</label>
+<input id="tutar" type="number" min="0.01" step="0.01" required placeholder="0">
+</div>
+<div>
+<label>Tarih</label>
+<input id="tarih" type="date" required>
+</div>
+<div>
+<label>Kategori</label>
+<select id="kategori"></select>
+</div>
+<div>
+<label>İşlem Türü</label>
+<select id="yontem">
+<option>Nakit</option>
+<option>Banka</option>
+<option>Kredi Kartı</option>
+<option>Diğer</option>
+</select>
+</div>
 </div>
 
-<div id="entries" class="cards"></div>
-</section>
+<label>Not</label>
+<textarea id="not" rows="2" placeholder="İsteğe bağlı açıklama"></textarea>
 
-</div>
-<footer>Yerel kayıt alanı · Veriler bu tarayıcıda saklanır.</footer>
-</main>
-</div>
-
-<!-- TAKVİM SOL MENÜ -->
-<div class="calendar-overlay" id="calendarOverlay" onclick="toggleCalendar()"></div>
-
-<aside class="calendar-drawer" id="calendarDrawer">
-
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-<h2 style="color:#d9b64e;font-size:18px">☷ ÇALIŞMA TAKVİMİ</h2>
-<button class="btn danger" onclick="toggleCalendar()">✕</button>
+<button class="submit" id="kaydet" type="submit">Kaydı Ekle</button>
+<button class="secondary submit" id="iptal" type="button" onclick="formSifirla()" style="display:none">Düzenlemeyi İptal Et</button>
+</form>
 </div>
 
-<p class="sub">Aylık görev ve istirahat planı</p>
+<div class="panel">
+<h2>📋 Gelir ve Gider Listesi</h2>
 
-<div class="cal-header">
-<button class="btn secondary" onclick="changeMonth(-1)">‹</button>
-<h3 id="calendarMonth"></h3>
-<button class="btn secondary" onclick="changeMonth(1)">›</button>
+<div class="filters">
+<input id="arama" placeholder="Kayıt ara..." oninput="goster()">
+<select id="filtre" onchange="goster()">
+<option value="hepsi">Tüm Kayıtlar</option>
+<option value="gelir">Gelirler</option>
+<option value="gider">Giderler</option>
+<option value="odendi">Ödenenler</option>
+<option value="odenmedi">Ödenmeyenler</option>
+</select>
 </div>
 
-<div class="cal-grid" id="calendarGrid"></div>
-
-<div class="cal-legend">
-<span><i class="dot s"></i>Sabah</span>
-<span><i class="dot a"></i>Akşam</span>
-<span><i class="dot i"></i>İstirahat</span>
+<div id="liste"></div>
 </div>
 
-<div class="cal-label">SEÇİLEN GÜNÜN ÇALIŞMA DURUMU</div>
-
-<div class="shift-summary" id="selectedDateLabel">
-Henüz gün seçilmedi.
 </div>
 
-<div class="cal-actions">
-<button class="sabah" onclick="setShift('sabah')">
-☀ SABAH · 08:00 – 20:00
-</button>
-
-<button class="aksam" onclick="setShift('aksam')">
-🌙 AKŞAM · 20:00 – 08:00
-</button>
-
-<button class="istirahat" onclick="setShift('istirahat')">
-☕ İSTİRAHAT
-</button>
-
-<button class="clear" onclick="setShift('')">
-İşaretlemeyi kaldır
-</button>
+<div class="panel">
+<h2>💾 Veri Yönetimi</h2>
+<button onclick="yedekle()">Yedeği İndir</button>
+<button class="secondary" onclick="document.getElementById('dosya').click()">Yedek Yükle</button>
+<input type="file" id="dosya" accept=".json" hidden onchange="yukle(event)">
+<button class="danger" onclick="tumunuSil()">Tüm Verileri Sil</button>
 </div>
 
-</aside>
+<div class="footer">
+Gelir Gider Takip Programı | Veriler cihazında otomatik saklanır.
+</div>
+
+</div>
 
 <script>
-/* GİRİŞ VE KAYIT SİSTEMİ */
+let veriler={};
+let seciliAy=new Date().toISOString().slice(0,7);
+let tur="gelir";
+let duzenlenen=null;
 
-const USER='cresa02';
-const PASS='admin';
-const STORE='narkoAkarRecords_v1';
+const kategoriler={
+gelir:["Maaş","Ek Gelir","Prim","Kira Geliri","Yatırım Getirisi","Diğer Gelir"],
+gider:["Kira","Market","Fatura","Elektrik","Su","Doğalgaz","İnternet","Telefon","Araç","Yakıt","Kredi","Taksit","Alışveriş","Sağlık","Eğitim","Yeme İçme","Diğer Gider"]
+};
 
-let records=[];
-let activeTab='pending';
-let selectedPhoto='';
-let selectedPlatform='X';
+function kaydet(){
+localStorage.setItem("gelirGiderTR",JSON.stringify(veriler));
+}
 
-const $=id=>document.getElementById(id);
+function para(n){
+return Number(n||0).toLocaleString("tr-TR",{
+style:"currency",currency:"TRY"
+});
+}
 
-function load(){
+function ayAdi(key){
+let [y,m]=key.split("-");
+return new Date(y,m-1).toLocaleDateString("tr-TR",{month:"long",year:"numeric"});
+}
+
+function baslat(){
 try{
-records=JSON.parse(localStorage.getItem(STORE)||'[]');
-}catch(e){records=[]}
+veriler=JSON.parse(localStorage.getItem("gelirGiderTR")||"{}");
+}catch(e){veriler={};}
+if(!veriler||typeof veriler!=="object"||Array.isArray(veriler))veriler={};
+if(!Array.isArray(veriler[seciliAy]))veriler[seciliAy]=[];
+ayListesi();
+kategoriDoldur();
+document.getElementById("tarih").value=new Date().toISOString().slice(0,10);
+goster();
 }
 
-function persist(){
-localStorage.setItem(STORE,JSON.stringify(records));
-render();
+function ayListesi(){
+let aylar=[...new Set([...Object.keys(veriler),seciliAy])].sort().reverse();
+document.getElementById("ay").innerHTML=aylar.map(a=>
+`<option value="${a}">${ayAdi(a)}</option>`
+).join("");
+document.getElementById("ay").value=seciliAy;
 }
 
-$('loginForm').addEventListener('submit',e=>{
+document.getElementById("ay").onchange=function(){
+seciliAy=this.value;
+formSifirla();
+goster();
+};
+
+function ayEkle(){
+let a=prompt("Ayı YYYY-AA şeklinde yaz. Örnek: 2027-01");
+if(!a)return;
+if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(a)){
+alert("Geçerli bir ay giriniz. Örnek: 2027-01");
+return;
+}
+seciliAy=a;
+if(!veriler[a])veriler[a]=[];
+kaydet();
+ayListesi();
+goster();
+}
+
+function kategoriDoldur(){
+document.getElementById("kategori").innerHTML=
+kategoriler[tur].map(k=>`<option>${k}</option>`).join("");
+}
+
+function turSec(t){
+tur=t;
+duzenlenen=null;
+document.getElementById("gelirTab").classList.toggle("active",t==="gelir");
+document.getElementById("giderTab").classList.toggle("active",t==="gider");
+document.getElementById("formBaslik").innerText=t==="gelir"?"Yeni Gelir Ekle":"Yeni Gider Ekle";
+document.getElementById("kaydet").innerText="Kaydı Ekle";
+document.getElementById("iptal").style.display="none";
+kategoriDoldur();
+}
+
+function formSifirla(){
+duzenlenen=null;
+document.getElementById("kayitForm").reset();
+document.getElementById("tarih").value=new Date().toISOString().slice(0,10);
+document.getElementById("kaydet").innerText="Kaydı Ekle";
+document.getElementById("iptal").style.display="none";
+document.getElementById("formBaslik").innerText="Yeni Kayıt Ekle";
+turSec("gelir");
+}
+
+document.getElementById("kayitForm").onsubmit=function(e){
 e.preventDefault();
 
-if($('loginUser').value===USER && $('loginPass').value===PASS){
-$('loginScreen').classList.add('hidden');
-$('app').classList.remove('hidden');
-$('loginError').textContent='';
-render();
+let kayit={
+id:duzenlenen||Date.now().toString(),
+tur:tur,
+aciklama:document.getElementById("aciklama").value.trim(),
+tutar:Number(document.getElementById("tutar").value),
+tarih:document.getElementById("tarih").value,
+kategori:document.getElementById("kategori").value,
+yontem:document.getElementById("yontem").value,
+not:document.getElementById("not").value,
+odendi:false
+};
+
+if(!kayit.aciklama||kayit.tutar<=0)return;
+
+let liste=veriler[seciliAy]||[];
+
+if(duzenlenen){
+let eski=liste.find(x=>x.id===duzenlenen);
+if(eski)kayit.odendi=eski.odendi;
+let index=liste.findIndex(x=>x.id===duzenlenen);
+if(index!==-1)liste[index]=kayit;
 }else{
-$('loginError').textContent='Kullanıcı adı veya şifre hatalı.';
+liste.push(kayit);
 }
-});
 
-$('logoutBtn').onclick=()=>{
-$('app').classList.add('hidden');
-$('loginScreen').classList.remove('hidden');
-$('loginPass').value='';
+veriler[seciliAy]=liste;
+kaydet();
+formSifirla();
+goster();
 };
 
-$('socialChoices').addEventListener('click',e=>{
-const b=e.target.closest('button[data-value]');
-if(!b)return;
+function goster(){
+let liste=veriler[seciliAy]||[];
 
-selectedPlatform=b.dataset.value;
-$('platform').value=selectedPlatform;
+let gelir=liste.filter(x=>x.tur==="gelir").reduce((a,b)=>a+b.tutar,0);
+let gider=liste.filter(x=>x.tur==="gider");
+let odenen=gider.filter(x=>x.odendi).reduce((a,b)=>a+b.tutar,0);
+let kalan=gider.filter(x=>!x.odendi).reduce((a,b)=>a+b.tutar,0);
+let toplamGider=odenen+kalan;
+let bakiye=gelir-odenen;
+let birikim=gelir-toplamGider;
+let oran=toplamGider?Math.round(odenen/toplamGider*100):0;
 
-document.querySelectorAll('.social').forEach(x=>{
-x.classList.toggle('active',x===b);
-});
-});
+document.getElementById("gelir").innerText=para(gelir);
+document.getElementById("odenen").innerText=para(odenen);
+document.getElementById("kalan").innerText=para(kalan);
+document.getElementById("bakiye").innerText=para(bakiye);
+document.getElementById("birikim").innerText=para(birikim);
+document.getElementById("birikim").className=birikim>=0?"green":"red";
+document.getElementById("bakiye").className=bakiye>=0?"green":"red";
+document.getElementById("ilerleme").innerText="%"+oran+" ödendi";
+document.getElementById("bar").style.width=oran+"%";
 
-/* FOTOĞRAF EKLEME */
-$('photo').addEventListener('change',e=>{
-const f=e.target.files[0];
-if(!f)return;
+let arama=document.getElementById("arama").value.toLocaleLowerCase("tr-TR");
+let filtre=document.getElementById("filtre").value;
 
-if(!f.type.startsWith('image/')){
-return alert('Lütfen bir fotoğraf seçin.');
+let gosterilecek=[...liste].filter(x=>{
+let metin=(x.aciklama+" "+x.kategori+" "+(x.not||"")).toLocaleLowerCase("tr-TR");
+if(!metin.includes(arama))return false;
+if(filtre==="gelir"&&x.tur!=="gelir")return false;
+if(filtre==="gider"&&x.tur!=="gider")return false;
+if(filtre==="odendi"&&(x.tur!=="gider"||!x.odendi))return false;
+if(filtre==="odenmedi"&&(x.tur!=="gider"||x.odendi))return false;
+return true;
+}).sort((a,b)=>b.tarih.localeCompare(a.tarih));
+
+if(!gosterilecek.length){
+document.getElementById("liste").innerHTML='<div class="empty">Bu ayda kayıt bulunamadı.</div>';
+return;
 }
 
-if(f.size>12*1024*1024){
-return alert('Fotoğraf en fazla 12 MB olabilir.');
+document.getElementById("liste").innerHTML=gosterilecek.map(x=>`
+<div class="entry">
+<div>
+<h3>${guvenli(x.aciklama)}</h3>
+<small>${guvenli(x.tarih)} · ${guvenli(x.kategori)} · ${guvenli(x.yontem||"")}</small><br>
+${x.tur==="gelir"?'<span class="status paid">GELİR</span>':
+`<span class="status ${x.odendi?'paid':'unpaid'}">${x.odendi?'ÖDENDİ':'ÖDENMEDİ'}</span>`}
+${x.not?`<br><small>${guvenli(x.not)}</small>`:""}
+</div>
+<div class="entry-right">
+<strong class="${x.tur==='gelir'?'green':'red'}">${x.tur==='gelir'?'+':'-'}${para(x.tutar)}</strong>
+<div class="actions">
+${x.tur==="gider"?`<button class="${x.odendi?'secondary':'blue'}" onclick="odeme('${x.id}')">${x.odendi?'Geri Al':'Ödendi'}</button>`:""}
+<button class="secondary" onclick="duzenle('${x.id}')">Düzenle</button>
+<button class="danger" onclick="sil('${x.id}')">Sil</button>
+</div>
+</div>
+</div>
+`).join("");
 }
 
-const reader=new FileReader();
-
-reader.onload=()=>{
-const img=new Image();
-
-img.onload=()=>{
-const scale=Math.min(1,1200/Math.max(img.width,img.height));
-const c=document.createElement('canvas');
-
-c.width=Math.round(img.width*scale);
-c.height=Math.round(img.height*scale);
-
-c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-
-selectedPhoto=c.toDataURL('image/jpeg',.78);
-
-$('photoPreview').src=selectedPhoto;
-$('photoPreview').classList.remove('hidden');
-$('photoLabel').textContent='Fotoğraf eklendi';
-};
-
-img.src=reader.result;
-};
-
-reader.readAsDataURL(f);
-});
-
-function resetForm(){
-$('entryForm').reset();
-$('editId').value='';
-selectedPhoto='';
-selectedPlatform='X';
-$('platform').value='X';
-
-document.querySelectorAll('.social').forEach((b,i)=>{
-b.classList.toggle('active',i===0);
-});
-
-$('photoPreview').classList.add('hidden');
-$('photoPreview').src='';
-$('photoLabel').textContent='JPG, PNG veya WEBP';
-$('formTitle').textContent='＋ Yeni Akar Kaydı';
-$('saveBtn').textContent='KAYDI EKLE';
-$('cancelEdit').classList.add('hidden');
-$('entryForm').querySelector('input[value="Evet"]').checked=true;
-}
-
-$('cancelEdit').onclick=resetForm;
-
-/* KAYIT EKLEME VE DÜZENLEME */
-$('entryForm').addEventListener('submit',e=>{
-e.preventDefault();
-
-const id=$('editId').value;
-const old=records.find(r=>r.id===id);
-
-const rec={
-id:id||String(Date.now()),
-subject:$('subject').value.trim(),
-platform:selectedPlatform,
-link:$('crimeLink').value.trim(),
-crime:$('crime').value.trim(),
-identity:document.querySelector('input[name="identity"]:checked').value,
-photo:selectedPhoto||(old?.photo||''),
-done:old?.done||false,
-created:old?.created||new Date().toISOString(),
-updated:new Date().toISOString()
-};
-
-if(old){
-records=records.map(r=>r.id===id?rec:r);
-}else{
-records.unshift(rec);
-}
-
-persist();
-resetForm();
-});
-
-function esc(s=''){
-return String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
+function guvenli(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
-function safeLink(url){
-try{
-const u=new URL(url);
-return ['http:','https:'].includes(u.protocol)?u.href:'';
-}catch{return ''}
+function odeme(id){
+let x=(veriler[seciliAy]||[]).find(x=>x.id===id);
+if(!x)return;
+x.odendi=!x.odendi;
+kaydet();
+goster();
 }
 
-/* LİSTELEME */
-function render(){
-
-$('totalCount').textContent=records.length;
-$('pendingCount').textContent=records.filter(r=>!r.done).length;
-$('doneCount').textContent=records.filter(r=>r.done).length;
-
-const q=$('search').value.toLocaleLowerCase('tr');
-
-const list=records.filter(r=>
-r.done===(activeTab==='done') &&
-[r.subject,r.crime,r.platform,r.link]
-.join(' ').toLocaleLowerCase('tr').includes(q)
-);
-
-$('entries').innerHTML=list.length?
-list.map(r=>{
-const link=safeLink(r.link);
-
-return `
-<article class="entry ${r.done?'done':''}">
-<div class="entry-head">
-<div>
-<div class="entry-name">${esc(r.subject)}</div>
-<div class="meta">${esc(r.platform)} · ${new Date(r.created).toLocaleString('tr-TR')}</div>
-</div>
-<span class="pill ${r.done?'done':'pending'}">
-${r.done?'YAPILDI':'BEKLİYOR'}
-</span>
-</div>
-
-<div class="entry-body">
-<div><b>Suç:</b> ${esc(r.crime).replace(/\n/g,'<br>')}</div>
-
-<div style="margin-top:6px">
-<b>Kimlik tespiti:</b>
-<span class="pill ${r.identity==='Evet'?'yes':'no'}">${esc(r.identity)}</span>
-</div>
-
-${link?`
-<div style="margin-top:6px">
-<b>Suç linki:</b>
-<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(r.link)}</a>
-</div>`:''}
-
-${r.photo?`
-<img class="entry-img" src="${r.photo}" alt="Fotoğraf">
-`:''}
-</div>
-
-<div class="entry-actions">
-<button class="btn ${r.done?'secondary':'gold'}" onclick="toggleDone('${r.id}')">
-${r.done?'↶ Geri al':'✓ Yapıldı'}
-</button>
-<button class="btn secondary" onclick="editRecord('${r.id}')">Düzenle</button>
-<button class="btn danger" onclick="deleteRecord('${r.id}')">Sil</button>
-</div>
-</article>
-`;
-}).join('')
-:'<div class="empty">Bu bölümde henüz kayıt bulunmuyor.</div>';
+function sil(id){
+if(!confirm("Bu kayıt silinsin mi?"))return;
+veriler[seciliAy]=veriler[seciliAy].filter(x=>x.id!==id);
+kaydet();
+goster();
 }
 
-window.toggleDone=id=>{
-const r=records.find(x=>x.id===id);
-if(r){
-r.done=!r.done;
-persist();
-}
-};
-
-window.deleteRecord=id=>{
-if(confirm('Bu kaydı silmek istediğinize emin misiniz?')){
-records=records.filter(r=>r.id!==id);
-persist();
-}
-};
-
-window.editRecord=id=>{
-const r=records.find(x=>x.id===id);
-if(!r)return;
-
-$('editId').value=r.id;
-$('subject').value=r.subject;
-$('crimeLink').value=r.link;
-$('crime').value=r.crime;
-
-selectedPlatform=r.platform;
-$('platform').value=r.platform;
-
-document.querySelectorAll('.social').forEach(b=>{
-b.classList.toggle('active',b.dataset.value===r.platform);
-});
-
-document.querySelector(`input[name="identity"][value="${r.identity}"]`).checked=true;
-
-selectedPhoto=r.photo||'';
-
-if(selectedPhoto){
-$('photoPreview').src=selectedPhoto;
-$('photoPreview').classList.remove('hidden');
-$('photoLabel').textContent='Kayıtlı fotoğraf yüklendi';
-}else{
-$('photoPreview').classList.add('hidden');
-$('photoLabel').textContent='JPG, PNG veya WEBP';
+function duzenle(id){
+let x=(veriler[seciliAy]||[]).find(x=>x.id===id);
+if(!x)return;
+duzenlenen=id;
+tur=x.tur;
+turSec(tur);
+document.getElementById("aciklama").value=x.aciklama;
+document.getElementById("tutar").value=x.tutar;
+document.getElementById("tarih").value=x.tarih;
+document.getElementById("kategori").value=x.kategori;
+document.getElementById("yontem").value=x.yontem||"Nakit";
+document.getElementById("not").value=x.not||"";
+document.getElementById("kaydet").innerText="Değişiklikleri Kaydet";
+document.getElementById("iptal").style.display="block";
+document.getElementById("formBaslik").innerText="Kaydı Düzenle";
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-$('formTitle').textContent='✎ Kaydı Düzenle';
-$('saveBtn').textContent='DEĞİŞİKLİKLERİ KAYDET';
-$('cancelEdit').classList.remove('hidden');
-
-window.scrollTo({top:0,behavior:'smooth'});
-};
-
-document.querySelectorAll('.tab').forEach(b=>{
-b.onclick=()=>{
-activeTab=b.dataset.tab;
-
-document.querySelectorAll('.tab').forEach(x=>{
-x.classList.toggle('active',x===b);
-});
-
-render();
-};
-});
-
-$('search').addEventListener('input',render);
-
-/* JSON YEDEKLEME */
-$('exportBtn').onclick=()=>{
-const blob=new Blob([JSON.stringify(records,null,2)],{
-type:'application/json'
-});
-
-const a=document.createElement('a');
-const url=URL.createObjectURL(blob);
+function yedekle(){
+let blob=new Blob([JSON.stringify(veriler,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
 a.href=url;
-a.download='narko-akar-yedek.json';
+a.download="gelir-gider-yedek.json";
 a.click();
 URL.revokeObjectURL(url);
-};
+}
 
-
-/* ÇALIŞMA TAKVİMİ */
-
-let calendarDate=new Date();
-let selectedDate=new Date();
-let shifts={};
-
+function yukle(e){
+let file=e.target.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=function(){
 try{
-shifts=JSON.parse(localStorage.getItem('narkoShifts')||'{}');
-}catch(e){
-shifts={};
-}
-
-function dateKey(date){
-return date.getFullYear()+'-'+
-String(date.getMonth()+1).padStart(2,'0')+'-'+
-String(date.getDate()).padStart(2,'0');
-}
-
-function toggleCalendar(){
-$('calendarDrawer').classList.toggle('open');
-$('calendarOverlay').classList.toggle('open');
-renderCalendar();
-}
-
-function changeMonth(amount){
-calendarDate=new Date(
-calendarDate.getFullYear(),
-calendarDate.getMonth()+amount,
-1
-);
-renderCalendar();
-}
-
-function setShift(type){
-
-const key=dateKey(selectedDate);
-
-if(type){
-shifts[key]=type;
-}else{
-delete shifts[key];
-}
-
-localStorage.setItem('narkoShifts',JSON.stringify(shifts));
-
-renderCalendar();
-}
-
-function selectCalendarDay(day){
-
-selectedDate=new Date(
-calendarDate.getFullYear(),
-calendarDate.getMonth(),
-day
-);
-
-renderCalendar();
-}
-
-function renderCalendar(){
-
-const year=calendarDate.getFullYear();
-const month=calendarDate.getMonth();
-
-$('calendarMonth').textContent=
-calendarDate.toLocaleDateString('tr-TR',{
-month:'long',
-year:'numeric'
-});
-
-const first=new Date(year,month,1);
-const days=new Date(year,month+1,0).getDate();
-
-const start=(first.getDay()+6)%7;
-
-let html='';
-
-['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(d=>{
-html+=`<div class="cal-week">${d}</div>`;
-});
-
-for(let i=0;i<start;i++){
-html+='<button class="cal-day empty" tabindex="-1"></button>';
-}
-
-for(let day=1;day<=days;day++){
-
-const date=new Date(year,month,day);
-const key=dateKey(date);
-const shift=shifts[key]||'';
-
-const selected=key===dateKey(selectedDate);
-const today=key===dateKey(new Date());
-
-html+=`
-<button
-class="cal-day ${shift} ${selected?'selected':''} ${today?'today':''}"
-onclick="selectCalendarDay(${day})"
-aria-label="${day} ${shift||'işaretlenmedi'}">
-${day}
-</button>`;
-}
-
-$('calendarGrid').innerHTML=html;
-
-const currentShift=shifts[dateKey(selectedDate)];
-
-const shiftNames={
-sabah:'☀ Sabah · 08:00 – 20:00',
-aksam:'🌙 Akşam · 20:00 – 08:00',
-istirahat:'☕ İstirahat'
+let y=JSON.parse(reader.result);
+if(!y||typeof y!=="object"||Array.isArray(y))throw Error();
+if(!confirm("Mevcut verilerin yerine yedek yüklensin mi?"))return;
+veriler=y;
+kaydet();
+if(!Array.isArray(veriler[seciliAy]))veriler[seciliAy]=[];
+ayListesi();
+goster();
+alert("Yedek başarıyla yüklendi.");
+}catch(err){alert("Geçersiz yedek dosyası.");}
 };
-
-$('selectedDateLabel').innerHTML=
-'<b>'+selectedDate.toLocaleDateString('tr-TR',{
-weekday:'long',day:'numeric',month:'long',year:'numeric'
-})+'</b><br><br>'+
-(currentShift?shiftNames[currentShift]:'Henüz işaretlenmedi');
+reader.readAsText(file);
+e.target.value="";
 }
 
-/* İLK AÇILIŞ */
-load();
-renderCalendar();
+function tumunuSil(){
+if(!confirm("TÜM AYLARIN TÜM KAYITLARI SİLİNSİN Mİ? Bu işlem geri alınamaz."))return;
+veriler={};
+veriler[seciliAy]=[];
+kaydet();
+ayListesi();
+goster();
+formSifirla();
+}
 
+baslat();
 </script>
 </body>
-</html> 
+</html>
