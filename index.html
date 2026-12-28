@@ -3,465 +3,597 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gelir Gider Takip</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>GELİR GİDER</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
-.container{max-width:1100px;margin:auto;padding:16px}
-header{padding:18px 0}
-header h1{margin:0;font-size:25px}
-header p{color:#9caec4;font-size:13px}
-.panel{background:#19263a;border:1px solid #2a3a52;border-radius:14px;padding:15px;margin-bottom:15px}
-h2{font-size:17px;margin:0 0 15px}
-label{display:block;font-size:12px;color:#aabbd0;margin:10px 0 6px}
-input,select,textarea{width:100%;padding:12px;background:#101b2c;color:white;border:1px solid #34445c;border-radius:9px;font-size:14px}
-button{border:0;border-radius:9px;padding:11px 13px;font-weight:bold;cursor:pointer;background:#29c58b;color:#071b16}
-button:active{opacity:.7}
-.secondary{background:#30415b;color:white}
-.danger{background:#572b37;color:#ffb6c0}
-.blue{background:#2862a1;color:white}
-.green{color:#42df9e}
-.red{color:#ff7888}
-.gold{color:#ffca67}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:15px}
-.card{background:#19263a;border:1px solid #2a3a52;border-radius:12px;padding:13px;min-width:0}
-.card small{display:block;color:#aabbd0;font-size:11px;margin-bottom:9px}
-.card strong{font-size:18px;overflow-wrap:anywhere}
-.month{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.month select{flex:1;min-width:140px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
-.full{grid-column:1/-1}
-.tabs{display:flex;gap:8px;margin-bottom:15px}
-.tabs button{flex:1;background:#30415b;color:white}
-.tabs button.active{background:#29c58b;color:#071b16}
-.submit{width:100%;margin-top:15px}
-.layout{display:grid;grid-template-columns:330px 1fr;gap:15px;align-items:start}
-.entry{border-top:1px solid #30415b;padding:14px 0;display:flex;justify-content:space-between;gap:10px}
-.entry:first-child{border-top:0}
-.entry h3{font-size:14px;margin:0 0 7px}
-.entry small{color:#aabbd0;line-height:1.8}
-.entry-right{text-align:right;min-width:125px}
-.entry-right strong{font-size:14px}
-.actions{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin-top:8px}
-.actions button{padding:7px 9px;font-size:11px}
-.status{font-size:10px;font-weight:bold;padding:5px 7px;border-radius:5px;display:inline-block;margin-top:5px}
-.paid{background:#124735;color:#65e5ac}
-.unpaid{background:#533622;color:#ffd18c}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.filters input{flex:1;min-width:130px}
-.filters select{width:auto;flex:1;min-width:110px}
-.progress{height:9px;background:#0c1420;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress div{height:100%;background:#29c58b;width:0}
-.empty{text-align:center;color:#9caec4;padding:30px 5px;font-size:13px}
-.footer{text-align:center;color:#8293a9;font-size:11px;padding:15px}
-@media(max-width:800px){
-.cards{grid-template-columns:repeat(2,1fr)}
-.layout{grid-template-columns:1fr}
-.card:last-child{grid-column:1/-1}
+:root{
+ --bg:#090b10;--surface:#12151d;--surface2:#191e29;
+ --text:#f5f7fb;--muted:#8993a5;--border:#272d39;
+ --green:#00ff9c;--red:#ff3158;--blue:#6c9cff;
+ --glowG:0 0 20px #00ff9c22;
+ --glowR:0 0 20px #ff315822;
+ --shadow:0 12px 35px #0004;
 }
-@media(max-width:420px){
-.container{padding:11px}
-.formgrid{grid-template-columns:1fr}
-.full{grid-column:auto}
-.entry{flex-wrap:wrap}
-.entry-right{width:100%;text-align:left}
-.actions{justify-content:flex-start}
+body.light{
+ --bg:#f1f3f8;--surface:#fff;--surface2:#f4f5fa;
+ --text:#171b26;--muted:#778096;--border:#e0e4ed;
+ --green:#00a96b;--red:#e52349;--blue:#416fe0;
+ --glowG:0 5px 22px #00a96b12;
+ --glowR:0 5px 22px #e5234912;
+ --shadow:0 8px 28px #202b4010;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ padding-bottom:90px;transition:.25s;
+}
+header{
+ height:76px;padding:0 20px;display:flex;align-items:center;
+ justify-content:space-between;background:var(--surface);
+ border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;
+}
+.brand{font-size:20px;font-weight:950;letter-spacing:1px}
+.brand span{color:var(--green);text-shadow:0 0 14px var(--green)}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:3px}
+.headerRight{display:flex;align-items:center;gap:9px}
+.iconButton{
+ width:42px;height:42px;border:1px solid var(--border);
+ background:var(--surface2);color:var(--text);border-radius:13px;
+ font-size:18px;display:grid;place-items:center;
+}
+.container{max-width:950px;margin:auto;padding:17px}
+h2{font-size:17px;letter-spacing:-.3px;margin:25px 0 13px}
+h3{font-size:15px}
+.muted{color:var(--muted);font-size:12px}
+.hero{
+ position:relative;overflow:hidden;border:1px solid #00ff9c45;
+ background:linear-gradient(135deg,#111d20,#10151c 60%,#171020);
+ border-radius:23px;padding:23px;margin-bottom:14px;
+ box-shadow:var(--glowG);
+}
+body.light .hero{background:linear-gradient(135deg,#e3fff2,#fff 70%,#f0f4ff)}
+.hero:after{
+ content:"";position:absolute;width:180px;height:180px;
+ border-radius:50%;background:#00ff9c12;filter:blur(35px);
+ right:-65px;top:-70px;pointer-events:none;
+}
+.heroLabel{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.heroNumber{font-size:clamp(29px,7vw,39px);font-weight:900;
+ margin:17px 0 9px;color:var(--green);
+ text-shadow:0 0 22px #00ff9c33;overflow-wrap:anywhere}
+.heroBottom{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:18px;padding:16px;box-shadow:var(--shadow);
+ min-width:0;
+}
+.card.greenCard{border-color:#00ff9c45;box-shadow:var(--glowG)}
+.card.redCard{border-color:#ff315845;box-shadow:var(--glowR)}
+.cardTop{display:flex;align-items:center;justify-content:space-between}
+.cardIcon{width:35px;height:35px;border-radius:11px;
+ display:grid;place-items:center;background:var(--surface2);font-size:17px}
+.cardLabel{font-size:11px;color:var(--muted);margin-top:12px}
+.cardNumber{font-size:clamp(17px,4vw,23px);font-weight:850;margin-top:7px;overflow-wrap:anywhere}
+.green{color:var(--green)}.red{color:var(--red)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0}
+.actionBtn{
+ border-radius:15px;padding:16px 9px;font-weight:850;
+ font-size:13px;border:1px solid;transition:.2s;
+}
+.actionBtn:active{transform:scale(.97)}
+.incomeBtn{background:#00ff9c0c;color:var(--green);border-color:#00ff9c66}
+.expenseBtn{background:#ff31580c;color:var(--red);border-color:#ff315866}
+.section{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:18px;padding:16px;box-shadow:var(--shadow);
+}
+select,input,textarea{
+ width:100%;background:var(--surface2);border:1px solid var(--border);
+ color:var(--text);padding:13px;border-radius:12px;font-size:14px;
+ outline:none;
+}
+input:focus,select:focus{border-color:var(--green)}
+.voice{
+ background:linear-gradient(135deg,#151e20,#17131b);
+ border:1px solid #00ff9c45;border-radius:19px;
+ padding:17px;box-shadow:var(--glowG);margin-top:17px;
+}
+body.light .voice{background:linear-gradient(135deg,#e7fff4,#fff)}
+.voiceButton{
+ width:100%;padding:16px;background:#00ff9c;
+ color:#07140e;border:0;border-radius:13px;font-weight:900;
+ font-size:14px;box-shadow:0 0 20px #00ff9c33;
+}
+.voiceButton.listening{background:var(--red);color:white}
+.voiceInput{display:flex;gap:8px;margin-top:10px}
+.voiceInput input{flex:1;min-width:0}
+.primary{background:var(--green);color:#07140e;border:0}
+.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.danger{background:#ff315815;color:var(--red);border:1px solid #ff315855}
+button{cursor:pointer;font-weight:750;border-radius:11px;padding:11px}
+.summary{
+ display:flex;justify-content:space-between;gap:8px;
+ padding:12px 0;border-bottom:1px solid var(--border);font-size:13px;
+}
+.summary:last-child{border:0}
+.monthSelect{margin-bottom:12px}
+.transaction{
+ display:flex;align-items:center;gap:10px;padding:14px 0;
+ border-bottom:1px solid var(--border);
+}
+.transaction:last-child{border:0}
+.ticon{
+ width:42px;height:42px;border-radius:13px;
+ background:var(--surface2);display:grid;place-items:center;flex-shrink:0;
+}
+.tinfo{flex:1;min-width:0}
+.tinfo strong{font-size:13px;display:block;overflow-wrap:anywhere}
+.tinfo small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.tright{text-align:right;min-width:115px}
+.amount{font-size:13px;font-weight:850}
+.status{font-size:9px;padding:5px 7px;display:inline-block;
+ border-radius:6px;margin-top:6px;background:var(--surface2)}
+.paid{color:var(--green);background:#00ff9c13}
+.unpaid{color:var(--red);background:#ff315813}
+.tbuttons{display:flex;gap:4px;justify-content:flex-end;margin-top:6px}
+.tbuttons button{font-size:9px;padding:6px}
+.page{display:none}.page.active{display:block}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:10;
+ display:flex;justify-content:space-around;
+ background:var(--surface);border-top:1px solid var(--border);
+ padding:9px 3px max(9px,env(safe-area-inset-bottom));
+}
+.nav button{background:none;color:var(--muted);font-size:10px;padding:6px}
+.nav button.active{color:var(--green);text-shadow:0 0 10px var(--green)}
+.nav span{font-size:20px;display:block;margin-bottom:3px}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;z-index:20;
+ align-items:center;justify-content:center;padding:12px;
+}
+.modal.show{display:flex}
+.modalContent{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:20px;padding:19px;width:100%;max-width:450px;
+ max-height:92vh;overflow:auto;
+}
+.field{margin:13px 0}
+.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}
+.modalActions{display:flex;gap:8px;margin-top:18px}
+.modalActions button{flex:1}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tools button{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.bar{height:8px;background:var(--surface2);border-radius:20px;overflow:hidden;margin-top:7px}
+.bar div{height:100%;background:var(--green)}
+.reportItem{margin:15px 0}
+@media(min-width:650px){
+ .cards{grid-template-columns:repeat(4,1fr)}
+ .container{padding:25px}
 }
 </style>
 </head>
 <body>
-<div class="container">
 
 <header>
-<h1>₺ GELİR GİDER TAKİP</h1>
-<p>Aylık bütçe, ödeme ve birikim yönetimi</p>
+ <div class="brand">GELİR <span>GİDER</span>
+  <small>PERSONAL MONEY MANAGER</small>
+ </div>
+ <div class="headerRight">
+  <button class="iconButton" onclick="toggleTheme()" id="themeButton">☀️</button>
+  <button class="iconButton" onclick="showPage('settings',document.querySelectorAll('.nav button')[3])">⚙</button>
+ </div>
 </header>
 
-<div class="panel">
-<h2>📁 Aylık Klasörler</h2>
-<div class="month">
-<select id="ay"></select>
-<button onclick="ayEkle()">+ Ay Oluştur</button>
-</div>
+<main class="container">
+
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="heroLabel">TOPLAM BİRİKİMİN</div>
+  <div class="heroNumber" id="balance">₺0,00</div>
+  <div class="heroBottom">Tahsil edilen gelir − ödenen gider</div>
+ </div>
+
+ <div class="cards">
+  <div class="card greenCard">
+   <div class="cardTop"><div class="cardIcon">↗</div><span class="green">●</span></div>
+   <div class="cardLabel">TOPLAM GELİR</div>
+   <div class="cardNumber green" id="incomeTotal">₺0</div>
+  </div>
+  <div class="card redCard">
+   <div class="cardTop"><div class="cardIcon">↘</div><span class="red">●</span></div>
+   <div class="cardLabel">TOPLAM GİDER</div>
+   <div class="cardNumber red" id="expenseTotal">₺0</div>
+  </div>
+  <div class="card">
+   <div class="cardIcon">✓</div>
+   <div class="cardLabel">ÖDENEN GİDER</div>
+   <div class="cardNumber" id="paidTotal">₺0</div>
+  </div>
+  <div class="card">
+   <div class="cardIcon">!</div>
+   <div class="cardLabel">KALAN BORÇ</div>
+   <div class="cardNumber red" id="debtTotal">₺0</div>
+  </div>
+ </div>
+
+ <div class="actions">
+  <button class="actionBtn incomeBtn" onclick="openForm('income')">＋ GELİR EKLE</button>
+  <button class="actionBtn expenseBtn" onclick="openForm('expense')">－ GİDER EKLE</button>
+ </div>
+
+ <div class="voice">
+  <h3 style="margin:0 0 7px">🎙 SESLİ ASİSTAN</h3>
+  <p class="muted">Konuş veya yazarak işlemini kaydet.</p>
+  <button class="voiceButton" id="voiceButton" onclick="startVoice()">🎙 KONUŞARAK KAYIT EKLE</button>
+  <p class="muted" id="voiceStatus">Örneğin: 44 bin 500 TL konut kredisi, 15 Aralık'ta ödenecek.</p>
+  <div class="voiceInput">
+   <input id="commandText" placeholder="Komutunu buraya yaz...">
+   <button class="primary" onclick="processCommand()">EKLE</button>
+  </div>
+ </div>
+
+ <h2>AYLIK ÖZET</h2>
+ <div class="section">
+  <select id="homeMonth" class="monthSelect" onchange="render()"></select>
+  <div class="summary"><span>Gelir</span><strong class="green" id="monthIncome">₺0</strong></div>
+  <div class="summary"><span>Gider</span><strong class="red" id="monthExpense">₺0</strong></div>
+  <div class="summary"><span>Ödenen</span><strong id="monthPaid">₺0</strong></div>
+  <div class="summary"><span>Kalan borç</span><strong class="red" id="monthDebt">₺0</strong></div>
+  <div class="summary"><span>Net değişim</span><strong id="monthNet">₺0</strong></div>
+ </div>
+
+ <h2>AY KLASÖRLERİ</h2>
+ <div class="section">
+  <select id="folderSelect" onchange="render()"></select>
+  <div id="folderPreview"></div>
+ </div>
+
+ <h2>SON İŞLEMLER</h2>
+ <div class="section" id="recent"></div>
+</section>
+
+<section id="transactions" class="page">
+ <h2>BÜTÜN İŞLEMLER</h2>
+ <input id="search" placeholder="🔍 İşlem ara..." oninput="render()">
+ <div class="monthbar" style="display:flex;gap:8px;margin:10px 0">
+  <select id="filterMonth" onchange="render()"></select>
+  <select id="filterType" onchange="render()">
+   <option value="all">Tümü</option>
+   <option value="income">Gelir</option>
+   <option value="expense">Gider</option>
+  </select>
+ </div>
+ <div class="section" id="transactionList"></div>
+</section>
+
+<section id="reports" class="page">
+ <h2>FİNANS RAPORLARI</h2>
+ <div class="section">
+  <select id="reportMonth" onchange="render()"></select>
+  <div id="reportContent"></div>
+ </div>
+ <h2>KATEGORİ DAĞILIMI</h2>
+ <div class="section" id="categoryReport"></div>
+ <h2>ÖDEME TAKVİMİ</h2>
+ <div class="section" id="dueReport"></div>
+</section>
+
+<section id="settings" class="page">
+ <h2>AYARLAR</h2>
+ <div class="section">
+  <h3>Görünüm</h3>
+  <button class="secondary" onclick="toggleTheme()">☀️ / 🌙 Tema değiştir</button>
+ </div>
+ <div class="section" style="margin-top:12px">
+  <h3>YEDEKLEME</h3>
+  <div class="tools">
+   <button onclick="exportJSON()">JSON YEDEKLE</button>
+   <button onclick="$('importFile').click()">YEDEK YÜKLE</button>
+   <button onclick="exportCSV()">CSV AKTAR</button>
+   <button onclick="window.print()">YAZDIR</button>
+  </div>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+ </div>
+ <div class="section" style="margin-top:12px">
+  <h3>VERİLERİ SİL</h3>
+  <button class="danger" onclick="clearAll()">TÜM KAYITLARI SİL</button>
+ </div>
+ <p class="muted" style="text-align:center;margin:25px">GELİR GİDER · Kişisel finans yönetimi</p>
+</section>
+</main>
+
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>Ana Sayfa</button>
+ <button onclick="showPage('transactions',this)"><span>☷</span>İşlemler</button>
+ <button onclick="showPage('reports',this)"><span>▥</span>Raporlar</button>
+ <button onclick="showPage('settings',this)"><span>⚙</span>Ayarlar</button>
+</nav>
+
+<div class="modal" id="modal">
+ <div class="modalContent">
+  <h3 id="formTitle">İŞLEM EKLE</h3>
+  <form id="transactionForm">
+   <div class="field"><label>İşlem türü</label>
+    <select id="type"><option value="income">Gelir</option><option value="expense">Gider</option></select>
+   </div>
+   <div class="field"><label>Tutar (TL)</label><input type="number" id="amount" min=".01" step=".01" required></div>
+   <div class="field"><label>Kategori</label><input id="category" list="categories" required>
+    <datalist id="categories">
+     <option value="Maaş"><option value="Ek gelir"><option value="Yatırım getirisi">
+     <option value="Konut kredisi"><option value="Kira"><option value="Faturalar">
+     <option value="Market"><option value="Araç"><option value="Kredi / Taksit">
+     <option value="Alışveriş"><option value="Sağlık"><option value="Ulaşım">
+     <option value="Diğer gider">
+    </datalist>
+   </div>
+   <div class="field"><label>Açıklama</label><input id="description"></div>
+   <div class="field"><label>Ay klasörü</label><input type="month" id="folderMonth" required></div>
+   <div class="field"><label>Kayıt tarihi</label><input type="date" id="date" required></div>
+   <div class="field"><label>Ödeme tarihi</label><input type="date" id="dueDate"></div>
+   <div class="field"><label>Ödeme durumu</label>
+    <select id="paid"><option value="true">Ödendi / Tahsil edildi</option><option value="false">Ödenmedi / Bekliyor</option></select>
+   </div>
+   <div class="modalActions">
+    <button type="button" class="secondary" onclick="closeForm()">İPTAL</button>
+    <button class="primary">KAYDET</button>
+   </div>
+  </form>
+ </div>
 </div>
 
-<div class="cards">
-<div class="card">
-<small>TOPLAM GELİR</small>
-<strong class="green" id="gelir">₺0</strong>
-</div>
-<div class="card">
-<small>TOPLAM ÖDENEN</small>
-<strong class="red" id="odenen">₺0</strong>
-</div>
-<div class="card">
-<small>ÖDENECEK KALAN</small>
-<strong class="gold" id="kalan">₺0</strong>
-</div>
-<div class="card">
-<small>KULLANILABİLİR BAKİYE</small>
-<strong id="bakiye">₺0</strong>
-</div>
-<div class="card">
-<small>TOPLAM BİRİKİM</small>
-<strong class="green" id="birikim">₺0</strong>
-</div>
-</div>
-
-<div class="panel">
-<h2>📊 Aylık Ödeme Durumu</h2>
-<div id="ilerleme">%0</div>
-<div class="progress"><div id="bar"></div></div>
-</div>
-
-<div class="layout">
-
-<div class="panel">
-<h2 id="formBaslik">Yeni Kayıt Ekle</h2>
-
-<div class="tabs">
-<button id="gelirTab" class="active" onclick="turSec('gelir')">+ Gelir</button>
-<button id="giderTab" onclick="turSec('gider')">- Gider</button>
-</div>
-
-<form id="kayitForm">
-<label>Açıklama</label>
-<input id="aciklama" required placeholder="Örn. Maaş, kira, market">
-
-<div class="formgrid">
-<div>
-<label>Tutar (TL)</label>
-<input id="tutar" type="number" min="0.01" step="0.01" required placeholder="0">
-</div>
-<div>
-<label>Tarih</label>
-<input id="tarih" type="date" required>
-</div>
-<div>
-<label>Kategori</label>
-<select id="kategori"></select>
-</div>
-<div>
-<label>İşlem Türü</label>
-<select id="yontem">
-<option>Nakit</option>
-<option>Banka</option>
-<option>Kredi Kartı</option>
-<option>Diğer</option>
-</select>
-</div>
-</div>
-
-<label>Not</label>
-<textarea id="not" rows="2" placeholder="İsteğe bağlı açıklama"></textarea>
-
-<button class="submit" id="kaydet" type="submit">Kaydı Ekle</button>
-<button class="secondary submit" id="iptal" type="button" onclick="formSifirla()" style="display:none">Düzenlemeyi İptal Et</button>
-</form>
-</div>
-
-<div class="panel">
-<h2>📋 Gelir ve Gider Listesi</h2>
-
-<div class="filters">
-<input id="arama" placeholder="Kayıt ara..." oninput="goster()">
-<select id="filtre" onchange="goster()">
-<option value="hepsi">Tüm Kayıtlar</option>
-<option value="gelir">Gelirler</option>
-<option value="gider">Giderler</option>
-<option value="odendi">Ödenenler</option>
-<option value="odenmedi">Ödenmeyenler</option>
-</select>
-</div>
-
-<div id="liste"></div>
-</div>
-
-</div>
-
-<div class="panel">
-<h2>💾 Veri Yönetimi</h2>
-<button onclick="yedekle()">Yedeği İndir</button>
-<button class="secondary" onclick="document.getElementById('dosya').click()">Yedek Yükle</button>
-<input type="file" id="dosya" accept=".json" hidden onchange="yukle(event)">
-<button class="danger" onclick="tumunuSil()">Tüm Verileri Sil</button>
-</div>
-
-<div class="footer">
-Gelir Gider Takip Programı | Veriler cihazında otomatik saklanır.
-</div>
-
+<div class="modal" id="confirmModal">
+ <div class="modalContent">
+  <h3>İŞLEM KONTROLÜ</h3>
+  <div id="commandPreview"></div>
+  <div class="modalActions">
+   <button class="secondary" onclick="closeConfirm()">İPTAL</button>
+   <button class="primary" onclick="confirmCommand()">KAYDET</button>
+  </div>
+ </div>
 </div>
 
 <script>
-let veriler={};
-let seciliAy=new Date().toISOString().slice(0,7);
-let tur="gelir";
-let duzenlenen=null;
+const $=id=>document.getElementById(id);
+const now=new Date();
+const todayISO=localDate(now);
+let transactions=[];
+try{transactions=JSON.parse(localStorage.getItem('gelir_gider_data')||'[]');if(!Array.isArray(transactions))transactions=[]}catch(e){transactions=[]}
+let editId=null,pendingCommand=null;
 
-const kategoriler={
-gelir:["Maaş","Ek Gelir","Prim","Kira Geliri","Yatırım Getirisi","Diğer Gelir"],
-gider:["Kira","Market","Fatura","Elektrik","Su","Doğalgaz","İnternet","Telefon","Araç","Yakıt","Kredi","Taksit","Alışveriş","Sağlık","Eğitim","Yeme İçme","Diğer Gider"]
+function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function monthOf(t){return t.folderMonth||t.date.slice(0,7)}
+function money(n){return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n||0)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){localStorage.setItem('gelir_gider_data',JSON.stringify(transactions));render()}
+function monthName(m){let [y,n]=m.split('-').map(Number);return new Date(y,n-1,1).toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}
+function fill(){
+ let list=new Set();
+ for(let i=0;i<24;i++){let d=new Date(now.getFullYear(),now.getMonth()-i,1);list.add(localDate(d).slice(0,7))}
+ transactions.forEach(t=>list.add(monthOf(t)));
+ let arr=[...list].sort().reverse();
+ ['homeMonth','folderSelect','filterMonth','reportMonth'].forEach(id=>{
+  let el=$(id),old=el.value;
+  el.innerHTML=arr.map(m=>`<option value="${m}">${monthName(m)}</option>`).join('');
+  el.value=arr.includes(old)?old:todayISO.slice(0,7);
+ });
+}
+function totals(list){
+ let inc=list.filter(t=>t.type==='income'),exp=list.filter(t=>t.type==='expense');
+ let income=inc.filter(t=>t.paid).reduce((s,t)=>s+t.amount,0);
+ let pending=inc.filter(t=>!t.paid).reduce((s,t)=>s+t.amount,0);
+ let expense=exp.reduce((s,t)=>s+t.amount,0);
+ let paid=exp.filter(t=>t.paid).reduce((s,t)=>s+t.amount,0);
+ return {income,pending,expense,paid,debt:expense-paid,balance:income-paid};
+}
+function item(t){
+ let income=t.type==='income';
+ return `<div class="transaction">
+ <div class="ticon">${income?'↗':'↘'}</div>
+ <div class="tinfo">
+ <strong>${esc(t.description||t.category)}</strong>
+ <small>${esc(t.category)} · ${t.date}</small>
+ <small>📁 ${monthName(monthOf(t))}${t.dueDate?' · '+t.dueDate:''}</small>
+ </div>
+ <div class="tright">
+ <div class="amount ${income?'green':'red'}">${income?'+':'−'}${money(t.amount)}</div>
+ <span class="status ${t.paid?'paid':'unpaid'}">${t.paid?(income?'Tahsil edildi':'Ödendi'):(income?'Bekliyor':'Ödenmedi')}</span>
+ <div class="tbuttons">
+ <button class="secondary" onclick="togglePaid('${t.id}')">${t.paid?'Geri al':'Ödendi'}</button>
+ <button class="secondary" onclick="editTransaction('${t.id}')">Düzenle</button>
+ <button class="danger" onclick="deleteTransaction('${t.id}')">Sil</button>
+ </div></div></div>`;
+}
+function render(){
+ fill();
+ let a=totals(transactions);
+ $('balance').textContent=money(a.balance);
+ $('incomeTotal').textContent=money(a.income);
+ $('expenseTotal').textContent=money(a.expense);
+ $('paidTotal').textContent=money(a.paid);
+ $('debtTotal').textContent=money(a.debt);
+ let m=totals(transactions.filter(t=>monthOf(t)===$('homeMonth').value));
+ $('monthIncome').textContent=money(m.income);
+ $('monthExpense').textContent=money(m.expense);
+ $('monthPaid').textContent=money(m.paid);
+ $('monthDebt').textContent=money(m.debt);
+ $('monthNet').textContent=money(m.balance);
+ let sorted=[...transactions].sort((a,b)=>(b.dueDate||b.date).localeCompare(a.dueDate||a.date));
+ $('recent').innerHTML=sorted.slice(0,5).map(item).join('')||'<div class="empty">Henüz kayıt yok.</div>';
+ $('folderPreview').innerHTML=sorted.filter(t=>monthOf(t)===$('folderSelect').value).map(item).join('')||'<div class="empty">Bu klasör boş.</div>';
+ let search=($('search').value||'').toLocaleLowerCase('tr-TR');
+ let filtered=sorted.filter(t=>monthOf(t)===$('filterMonth').value&&
+ ($('filterType').value==='all'||t.type===$('filterType').value)&&
+ (t.category+' '+t.description).toLocaleLowerCase('tr-TR').includes(search));
+ $('transactionList').innerHTML=filtered.map(item).join('')||'<div class="empty">İşlem bulunamadı.</div>';
+ reports();
+}
+function reports(){
+ let list=transactions.filter(t=>monthOf(t)===$('reportMonth').value),a=totals(list);
+ $('reportContent').innerHTML=`
+ <div class="summary"><span>Gelir</span><b class="green">${money(a.income)}</b></div>
+ <div class="summary"><span>Bekleyen gelir</span><b>${money(a.pending)}</b></div>
+ <div class="summary"><span>Gider</span><b class="red">${money(a.expense)}</b></div>
+ <div class="summary"><span>Ödenen</span><b>${money(a.paid)}</b></div>
+ <div class="summary"><span>Kalan borç</span><b class="red">${money(a.debt)}</b></div>
+ <div class="summary"><span>Net birikim</span><b>${money(a.balance)}</b></div>`;
+ let cats={};list.forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
+ let entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...entries.map(x=>x[1]));
+ $('categoryReport').innerHTML=entries.map(([name,value])=>`
+ <div class="reportItem"><div class="summary"><span>${esc(name)}</span><b>${money(value)}</b></div>
+ <div class="bar"><div style="width:${value/max*100}%"></div></div></div>`).join('')||'<div class="empty">Veri yok.</div>';
+ let due=transactions.filter(t=>t.type==='expense'&&!t.paid&&t.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+ $('dueReport').innerHTML=due.map(t=>`<div class="summary"><span>${esc(t.category)}<br><small>${t.dueDate}</small></span><b class="red">${money(t.amount)}</b></div>`).join('')||'<div class="empty">Bekleyen ödeme yok.</div>';
+}
+function showPage(id,b){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');render();
+}
+function toggleTheme(){
+ document.body.classList.toggle('light');
+ let light=document.body.classList.contains('light');
+ $('themeButton').textContent=light?'🌙':'☀️';
+ localStorage.setItem('gg_theme',light?'light':'dark');
+}
+if(localStorage.getItem('gg_theme')==='light'){document.body.classList.add('light');$('themeButton').textContent='🌙'}
+function openForm(type){
+ editId=null;$('transactionForm').reset();$('type').value=type;
+ $('date').value=todayISO;$('folderMonth').value=todayISO.slice(0,7);
+ $('formTitle').textContent=type==='income'?'GELİR EKLE':'GİDER EKLE';
+ $('modal').classList.add('show');
+}
+function closeForm(){$('modal').classList.remove('show')}
+$('transactionForm').onsubmit=e=>{
+ e.preventDefault();
+ let d={id:editId||String(Date.now()),type:$('type').value,
+ amount:Number($('amount').value),category:$('category').value.trim(),
+ description:$('description').value.trim(),date:$('date').value,
+ folderMonth:$('folderMonth').value,dueDate:$('dueDate').value,
+ paid:$('paid').value==='true'};
+ if(!d.amount||d.amount<=0||!d.category||!d.date||!d.folderMonth){alert('Bilgileri kontrol et.');return}
+ if(editId)transactions=transactions.map(t=>t.id===editId?d:t);else transactions.push(d);
+ save();closeForm();
 };
-
-function kaydet(){
-localStorage.setItem("gelirGiderTR",JSON.stringify(veriler));
+function togglePaid(id){transactions=transactions.map(t=>t.id===id?{...t,paid:!t.paid}:t);save()}
+function editTransaction(id){
+ let t=transactions.find(x=>x.id===id);if(!t)return;
+ editId=id;
+ ['type','amount','category','description','date','dueDate','paid'].forEach(k=>$(k).value=k==='paid'?String(t[k]):t[k]??'');
+ $('folderMonth').value=monthOf(t);$('formTitle').textContent='İŞLEMİ DÜZENLE';$('modal').classList.add('show');
 }
+function deleteTransaction(id){if(confirm('İşlem silinsin mi?')){transactions=transactions.filter(t=>t.id!==id);save()}}
 
-function para(n){
-return Number(n||0).toLocaleString("tr-TR",{
-style:"currency",currency:"TRY"
-});
+// Türkçe sesli komut ayrıştırıcı
+const monthsTR={ocak:1,şubat:2,mart:3,nisan:4,mayıs:5,haziran:6,temmuz:7,ağustos:8,eylül:9,ekim:10,kasım:11,aralık:12};
+function amountFrom(s){
+ s=s.toLocaleLowerCase('tr-TR');
+ let n=s.match(/\d[\d.]*\s*bin\s*\d*/);
+ if(n){let p=n[0].split('bin');return Number(p[0].replace(/\./g,''))*1000+Number((p[1]||'').trim()||0)}
+ n=s.match(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/);
+ if(n)return Number(n[0].replace(/\./g,'').replace(',','.'));
+ let words=s.match(/(?:kırk|otuz|yirmi|elli|altmış|yetmiş|seksen|doksan|on|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|yüz|bin|buçuk|ve)\s*/g);
+ if(!words)return 0;
+ let map={bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,dokuz:9,on:10,yirmi:20,otuz:30,kırk:40,elli:50,altmış:60,yetmiş:70,seksen:80,doksan:90};
+ let total=0,group=0;
+ for(let w of words.map(x=>x.trim())){
+ if(map[w])group+=map[w];
+ else if(w==='yüz')group=(group||1)*100;
+ else if(w==='bin'){total+=(group||1)*1000;group=0}
+ else if(w==='buçuk')group+=.5;
+ }
+ return total+group;
 }
-
-function ayAdi(key){
-let [y,m]=key.split("-");
-return new Date(y,m-1).toLocaleDateString("tr-TR",{month:"long",year:"numeric"});
+function parseCommand(raw){
+ let s=raw.toLocaleLowerCase('tr-TR'),amount=amountFrom(s);
+ if(!amount)return null;
+ let type=/gelir|maaş|kazandım|tahsil ettim/.test(s)?'income':'expense';
+ let paid=/ödedim|ödendi|yatırdım|tahsil ettim/.test(s);
+ if(/ödemedim|ödenmedi|ödeyeceğim|ödenecek|yatıracağım/.test(s))paid=false;
+ let cats=[
+ ['Konut kredisi',['konut kredisi','ev kredisi']],
+ ['Kredi / Taksit',['kredi','taksit','borç']],
+ ['Kira',['kira']],['Faturalar',['fatura','elektrik','su','doğalgaz']],
+ ['Market',['market','bakkal']],['Araç',['araç','araba','benzin','akaryakıt']],
+ ['Sağlık',['hastane','ilaç']],['Maaş',['maaş']],
+ ['Yatırım getirisi',['faiz','fon getirisi']],['Ek gelir',['ek gelir']]
+ ];
+ let category=type==='income'?'Diğer gelir':'Diğer gider';
+ for(let [c,keys] of cats){if(keys.some(k=>s.includes(k))){category=c;break}}
+ let year=Number(s.match(/20\d{2}/)?.[0]||now.getFullYear());
+ let month=now.getMonth()+1;
+ for(let k in monthsTR)if(s.includes(k)){month=monthsTR[k];break}
+ let folderMonth=`${year}-${String(month).padStart(2,'0')}`;
+ let dueDate='';
+ let dateMatch=s.match(/(?:ayın\s*)?(\d{1,2})\s*(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)/);
+ if(dateMatch){let mm=monthsTR[dateMatch[2]],dd=Number(dateMatch[1]);if(dd<=new Date(year,mm,0).getDate())dueDate=`${year}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`}
+ else{
+ let dm=s.match(/ayın\s*(\d{1,2})/);
+ if(dm){let dd=Number(dm[1]);if(dd<=new Date(year,month,0).getDate())dueDate=`${year}-${String(month).padStart(2,'0')}-${String(dd).padStart(2,'0')}`}
+ }
+ return {id:String(Date.now()),type,amount,category,description:category,date:todayISO,folderMonth,dueDate,paid};
 }
-
-function baslat(){
-try{
-veriler=JSON.parse(localStorage.getItem("gelirGiderTR")||"{}");
-}catch(e){veriler={};}
-if(!veriler||typeof veriler!=="object"||Array.isArray(veriler))veriler={};
-if(!Array.isArray(veriler[seciliAy]))veriler[seciliAy]=[];
-ayListesi();
-kategoriDoldur();
-document.getElementById("tarih").value=new Date().toISOString().slice(0,10);
-goster();
+function processCommand(){let s=$('commandText').value.trim();if(s)handleCommand(s)}
+function handleCommand(s){
+ let d=parseCommand(s);if(!d){alert('Tutarı anlayamadım. Örneğin 44 bin 500 TL şeklinde yaz.');return}
+ pendingCommand=d;
+ $('commandPreview').innerHTML=`
+ <div class="summary"><span>İşlem</span><b>${d.type==='income'?'Gelir':'Gider'}</b></div>
+ <div class="summary"><span>Tutar</span><b class="green">${money(d.amount)}</b></div>
+ <div class="summary"><span>Kategori</span><b>${esc(d.category)}</b></div>
+ <div class="summary"><span>Klasör</span><b>${monthName(d.folderMonth)}</b></div>
+ <div class="summary"><span>Ödeme tarihi</span><b>${d.dueDate||'Belirtilmedi'}</b></div>
+ <div class="field"><label>Açıklama</label><input id="pDesc" value="${esc(d.description)}"></div>
+ <div class="field"><label>Klasör</label><input id="pMonth" type="month" value="${d.folderMonth}"></div>
+ <div class="field"><label>Ödeme tarihi</label><input id="pDue" type="date" value="${d.dueDate}"></div>
+ <div class="field"><label>Durum</label><select id="pPaid"><option value="false" ${!d.paid?'selected':''}>Ödenmedi</option><option value="true" ${d.paid?'selected':''}>Ödendi</option></select></div>`;
+ $('confirmModal').classList.add('show');
 }
-
-function ayListesi(){
-let aylar=[...new Set([...Object.keys(veriler),seciliAy])].sort().reverse();
-document.getElementById("ay").innerHTML=aylar.map(a=>
-`<option value="${a}">${ayAdi(a)}</option>`
-).join("");
-document.getElementById("ay").value=seciliAy;
+function closeConfirm(){$('confirmModal').classList.remove('show');pendingCommand=null}
+function confirmCommand(){
+ if(!pendingCommand)return;
+ pendingCommand.description=$('pDesc').value;
+ pendingCommand.folderMonth=$('pMonth').value;
+ pendingCommand.dueDate=$('pDue').value;
+ pendingCommand.paid=$('pPaid').value==='true';
+ if(!pendingCommand.folderMonth)return;
+ transactions.push(pendingCommand);save();closeConfirm();
+ $('commandText').value='';$('voiceStatus').textContent='✓ İşlem kaydedildi.';
 }
-
-document.getElementById("ay").onchange=function(){
-seciliAy=this.value;
-formSifirla();
-goster();
-};
-
-function ayEkle(){
-let a=prompt("Ayı YYYY-AA şeklinde yaz. Örnek: 2027-01");
-if(!a)return;
-if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(a)){
-alert("Geçerli bir ay giriniz. Örnek: 2027-01");
-return;
+function startVoice(){
+ let Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){alert('Bu tarayıcı sesli komutu desteklemiyor. Destekleyen bir tarayıcı kullan.');return}
+ let r=new Speech();r.lang='tr-TR';r.continuous=false;
+ $('voiceButton').classList.add('listening');$('voiceButton').textContent='🔴 DİNLİYOR...';
+ $('voiceStatus').textContent='Konuşabilirsin...';
+ r.onresult=e=>{$('commandText').value=e.results[0][0].transcript;handleCommand(e.results[0][0].transcript)};
+ r.onerror=e=>$('voiceStatus').textContent='Mikrofon hatası: '+e.error;
+ r.onend=()=>{$('voiceButton').classList.remove('listening');$('voiceButton').textContent='🎙 KONUŞARAK KAYIT EKLE'};
+ r.start();
 }
-seciliAy=a;
-if(!veriler[a])veriler[a]=[];
-kaydet();
-ayListesi();
-goster();
+function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportJSON(){download(new Blob([JSON.stringify(transactions,null,2)],{type:'application/json'}),'gelir-gider-yedek.json')}
+function exportCSV(){
+ let rows=[['Tarih','Tür','Kategori','Açıklama','Tutar','Ay','Ödeme tarihi','Durum']];
+ transactions.forEach(t=>rows.push([t.date,t.type,t.category,t.description,t.amount,monthOf(t),t.dueDate,t.paid?'Ödendi':'Bekliyor']));
+ download(new Blob(['\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv;charset=utf-8'}),'gelir-gider.csv');
 }
-
-function kategoriDoldur(){
-document.getElementById("kategori").innerHTML=
-kategoriler[tur].map(k=>`<option>${k}</option>`).join("");
+function importJSON(e){
+ let f=e.target.files[0];if(!f)return;
+ let r=new FileReader();r.onload=()=>{
+ try{let d=JSON.parse(r.result);if(!Array.isArray(d))throw Error();
+ if(!confirm('Mevcut kayıtların yerine yedek yüklensin mi?'))return;
+ transactions=d.filter(t=>Number(t.amount)>0&&t.date).map(t=>({...t,amount:Number(t.amount),folderMonth:t.folderMonth||t.date.slice(0,7),dueDate:t.dueDate||''}));
+ save();alert('Yedek yüklendi.');
+ }catch(x){alert('Geçersiz yedek dosyası.')}
+ };r.readAsText(f);e.target.value='';
 }
-
-function turSec(t){
-tur=t;
-duzenlenen=null;
-document.getElementById("gelirTab").classList.toggle("active",t==="gelir");
-document.getElementById("giderTab").classList.toggle("active",t==="gider");
-document.getElementById("formBaslik").innerText=t==="gelir"?"Yeni Gelir Ekle":"Yeni Gider Ekle";
-document.getElementById("kaydet").innerText="Kaydı Ekle";
-document.getElementById("iptal").style.display="none";
-kategoriDoldur();
-}
-
-function formSifirla(){
-duzenlenen=null;
-document.getElementById("kayitForm").reset();
-document.getElementById("tarih").value=new Date().toISOString().slice(0,10);
-document.getElementById("kaydet").innerText="Kaydı Ekle";
-document.getElementById("iptal").style.display="none";
-document.getElementById("formBaslik").innerText="Yeni Kayıt Ekle";
-turSec("gelir");
-}
-
-document.getElementById("kayitForm").onsubmit=function(e){
-e.preventDefault();
-
-let kayit={
-id:duzenlenen||Date.now().toString(),
-tur:tur,
-aciklama:document.getElementById("aciklama").value.trim(),
-tutar:Number(document.getElementById("tutar").value),
-tarih:document.getElementById("tarih").value,
-kategori:document.getElementById("kategori").value,
-yontem:document.getElementById("yontem").value,
-not:document.getElementById("not").value,
-odendi:false
-};
-
-if(!kayit.aciklama||kayit.tutar<=0)return;
-
-let liste=veriler[seciliAy]||[];
-
-if(duzenlenen){
-let eski=liste.find(x=>x.id===duzenlenen);
-if(eski)kayit.odendi=eski.odendi;
-let index=liste.findIndex(x=>x.id===duzenlenen);
-if(index!==-1)liste[index]=kayit;
-}else{
-liste.push(kayit);
-}
-
-veriler[seciliAy]=liste;
-kaydet();
-formSifirla();
-goster();
-};
-
-function goster(){
-let liste=veriler[seciliAy]||[];
-
-let gelir=liste.filter(x=>x.tur==="gelir").reduce((a,b)=>a+b.tutar,0);
-let gider=liste.filter(x=>x.tur==="gider");
-let odenen=gider.filter(x=>x.odendi).reduce((a,b)=>a+b.tutar,0);
-let kalan=gider.filter(x=>!x.odendi).reduce((a,b)=>a+b.tutar,0);
-let toplamGider=odenen+kalan;
-let bakiye=gelir-odenen;
-let birikim=gelir-toplamGider;
-let oran=toplamGider?Math.round(odenen/toplamGider*100):0;
-
-document.getElementById("gelir").innerText=para(gelir);
-document.getElementById("odenen").innerText=para(odenen);
-document.getElementById("kalan").innerText=para(kalan);
-document.getElementById("bakiye").innerText=para(bakiye);
-document.getElementById("birikim").innerText=para(birikim);
-document.getElementById("birikim").className=birikim>=0?"green":"red";
-document.getElementById("bakiye").className=bakiye>=0?"green":"red";
-document.getElementById("ilerleme").innerText="%"+oran+" ödendi";
-document.getElementById("bar").style.width=oran+"%";
-
-let arama=document.getElementById("arama").value.toLocaleLowerCase("tr-TR");
-let filtre=document.getElementById("filtre").value;
-
-let gosterilecek=[...liste].filter(x=>{
-let metin=(x.aciklama+" "+x.kategori+" "+(x.not||"")).toLocaleLowerCase("tr-TR");
-if(!metin.includes(arama))return false;
-if(filtre==="gelir"&&x.tur!=="gelir")return false;
-if(filtre==="gider"&&x.tur!=="gider")return false;
-if(filtre==="odendi"&&(x.tur!=="gider"||!x.odendi))return false;
-if(filtre==="odenmedi"&&(x.tur!=="gider"||x.odendi))return false;
-return true;
-}).sort((a,b)=>b.tarih.localeCompare(a.tarih));
-
-if(!gosterilecek.length){
-document.getElementById("liste").innerHTML='<div class="empty">Bu ayda kayıt bulunamadı.</div>';
-return;
-}
-
-document.getElementById("liste").innerHTML=gosterilecek.map(x=>`
-<div class="entry">
-<div>
-<h3>${guvenli(x.aciklama)}</h3>
-<small>${guvenli(x.tarih)} · ${guvenli(x.kategori)} · ${guvenli(x.yontem||"")}</small><br>
-${x.tur==="gelir"?'<span class="status paid">GELİR</span>':
-`<span class="status ${x.odendi?'paid':'unpaid'}">${x.odendi?'ÖDENDİ':'ÖDENMEDİ'}</span>`}
-${x.not?`<br><small>${guvenli(x.not)}</small>`:""}
-</div>
-<div class="entry-right">
-<strong class="${x.tur==='gelir'?'green':'red'}">${x.tur==='gelir'?'+':'-'}${para(x.tutar)}</strong>
-<div class="actions">
-${x.tur==="gider"?`<button class="${x.odendi?'secondary':'blue'}" onclick="odeme('${x.id}')">${x.odendi?'Geri Al':'Ödendi'}</button>`:""}
-<button class="secondary" onclick="duzenle('${x.id}')">Düzenle</button>
-<button class="danger" onclick="sil('${x.id}')">Sil</button>
-</div>
-</div>
-</div>
-`).join("");
-}
-
-function guvenli(s){
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function odeme(id){
-let x=(veriler[seciliAy]||[]).find(x=>x.id===id);
-if(!x)return;
-x.odendi=!x.odendi;
-kaydet();
-goster();
-}
-
-function sil(id){
-if(!confirm("Bu kayıt silinsin mi?"))return;
-veriler[seciliAy]=veriler[seciliAy].filter(x=>x.id!==id);
-kaydet();
-goster();
-}
-
-function duzenle(id){
-let x=(veriler[seciliAy]||[]).find(x=>x.id===id);
-if(!x)return;
-duzenlenen=id;
-tur=x.tur;
-turSec(tur);
-document.getElementById("aciklama").value=x.aciklama;
-document.getElementById("tutar").value=x.tutar;
-document.getElementById("tarih").value=x.tarih;
-document.getElementById("kategori").value=x.kategori;
-document.getElementById("yontem").value=x.yontem||"Nakit";
-document.getElementById("not").value=x.not||"";
-document.getElementById("kaydet").innerText="Değişiklikleri Kaydet";
-document.getElementById("iptal").style.display="block";
-document.getElementById("formBaslik").innerText="Kaydı Düzenle";
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function yedekle(){
-let blob=new Blob([JSON.stringify(veriler,null,2)],{type:"application/json"});
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a");
-a.href=url;
-a.download="gelir-gider-yedek.json";
-a.click();
-URL.revokeObjectURL(url);
-}
-
-function yukle(e){
-let file=e.target.files[0];
-if(!file)return;
-let reader=new FileReader();
-reader.onload=function(){
-try{
-let y=JSON.parse(reader.result);
-if(!y||typeof y!=="object"||Array.isArray(y))throw Error();
-if(!confirm("Mevcut verilerin yerine yedek yüklensin mi?"))return;
-veriler=y;
-kaydet();
-if(!Array.isArray(veriler[seciliAy]))veriler[seciliAy]=[];
-ayListesi();
-goster();
-alert("Yedek başarıyla yüklendi.");
-}catch(err){alert("Geçersiz yedek dosyası.");}
-};
-reader.readAsText(file);
-e.target.value="";
-}
-
-function tumunuSil(){
-if(!confirm("TÜM AYLARIN TÜM KAYITLARI SİLİNSİN Mİ? Bu işlem geri alınamaz."))return;
-veriler={};
-veriler[seciliAy]=[];
-kaydet();
-ayListesi();
-goster();
-formSifirla();
-}
-
-baslat();
+function clearAll(){if(confirm('Bütün kayıtlar silinsin mi?')){transactions=[];save()}}
+render();
 </script>
 </body>
 </html>
